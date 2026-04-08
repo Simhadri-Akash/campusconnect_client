@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-export default function VerifyEmailRedirectPage() {
+function VerifyEmailRedirectContent() {
   const router = useRouter();
   const params = useSearchParams();
 
@@ -19,4 +19,12 @@ export default function VerifyEmailRedirectPage() {
   }, [params, router]);
 
   return <div className="p-10">Redirecting to verification...</div>;
+}
+
+export default function VerifyEmailRedirectPage() {
+  return (
+    <Suspense fallback={<div className="p-10">Redirecting to verification...</div>}>
+      <VerifyEmailRedirectContent />
+    </Suspense>
+  );
 }

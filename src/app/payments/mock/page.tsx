@@ -1,13 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CreditCardIcon } from '@heroicons/react/24/outline';
 
 const generateReference = () => `RUPAY-${Math.random().toString(36).slice(2, 8).toUpperCase()}-${Date.now().toString().slice(-4)}`;
 
-export default function MockPaymentPage() {
+function MockPaymentContent() {
   const searchParams = useSearchParams();
   const [reference, setReference] = useState(() => generateReference());
   const [copied, setCopied] = useState(false);
@@ -91,5 +91,13 @@ export default function MockPaymentPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function MockPaymentPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F7FB]" />}>
+      <MockPaymentContent />
+    </Suspense>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
 
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
 import toast from "react-hot-toast";
 
-export default function VerifyOTPPage() {
+function VerifyOTPContent() {
   const router = useRouter();
   const params = useSearchParams();
   const email = params.get("email");
@@ -77,5 +77,13 @@ export default function VerifyOTPPage() {
         </button>
       </div>
     </div>
+  );
+}
+
+export default function VerifyOTPPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F7FB]" />}>
+      <VerifyOTPContent />
+    </Suspense>
   );
 }
