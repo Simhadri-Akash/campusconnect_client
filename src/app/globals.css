@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+input,
+select,
+textarea {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #d1d5db;
+}
+
+input::placeholder,
+select::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+}
+
+label {
+  color: #1e293b !important;
+}
+
+input[type="radio"]:checked + span,
+input[type="checkbox"]:checked + span {
+  font-weight: 600;
+  color: #0f172a !important;
+}
+
+select option {
+  color: #1e293b !important;
+  background-color: #ffffff;
+}
